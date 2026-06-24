@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dilan Praboda — Associate Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117;
+    --bg-raised: #131A22;
+    --card: #161D27;
+    --border: #232B36;
+    --text: #E6EDF3;
+    --text-dim: #8B949E;
+    --text-faint: #5B6472;
+    --accent: #7C9EF7;
+    --accent-soft: rgba(124, 158, 247, 0.12);
+    --amber: #F2C572;
+    --amber-soft: rgba(242, 197, 114, 0.12);
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; height: 100%;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(124,158,247,0.07), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(242,197,114,0.04), transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--accent-soft); color: var(--accent); }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-mark {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-mark .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .nav-links a { transition: color 0.2s; position: relative; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links .num { color: var(--text-faint); margin-right: 4px; }
+  .nav-toggle { display: none; }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 100px 0 90px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 18px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(46px, 6.2vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .hero-lede {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+  .hero-lede strong { color: var(--text); font-weight: 500; }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 13px 22px;
+    border-radius: 7px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0D1117;
+  }
+  .btn-primary:hover { background: #93AEFA; transform: translateY(-1px); }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* terminal card */
+  .term {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 13px;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 14px;
+    background: var(--bg-raised);
+    border-bottom: 1px solid var(--border);
+  }
+  .term-bar span {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .term-bar .label {
+    margin-left: 6px;
+    color: var(--text-faint);
+    font-size: 12px;
+  }
+  .term-body { padding: 20px 18px; }
+  .term-line { display: flex; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
+  .term-prompt { color: var(--accent); flex-shrink: 0; }
+  .term-key { color: var(--text-faint); }
+  .term-val { color: var(--text); }
+  .term-val.amber { color: var(--amber); }
+  
+  @keyframes blink { 50% { opacity: 0; } }
+
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; padding-top: 56px; }
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section { padding: 90px 0; border-top: 1px solid var(--border); }
+  section:first-of-type { border-top: none; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 11px;
+    border-radius: 5px;
+    letter-spacing: 0.03em;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 32px;
+    color: var(--text);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 60px;
+  }
+  .about-text p { color: var(--text-dim); font-size: 16px; margin-bottom: 18px; max-width: 560px; }
+  .about-text strong { color: var(--text); font-weight: 600; }
+
+  .stat-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-left: 1px solid var(--border);
+    padding-left: 28px;
+  }
+  .stat {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat:last-child { border-bottom: none; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 880px) {
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .stat-rail { flex-direction: row; flex-wrap: wrap; border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 24px; gap: 28px; }
+    .stat { border-bottom: none; padding: 0; flex: 1 1 120px; }
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .skill-cell {
+    background: var(--bg);
+    padding: 28px 26px;
+    transition: background 0.25s;
+  }
+  .skill-cell:hover { background: var(--bg-raised); }
+  .skill-cell .icon { font-size: 22px; margin-bottom: 14px; display: block; }
+  .skill-cell h3 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .skill-cell p {
+    font-size: 13.5px;
+    color: var(--text-faint);
+    margin-bottom: 16px;
+    line-height: 1.55;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 9px;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 880px) {
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline { position: relative; }
+  .role {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .role:first-child { padding-top: 0; }
+  .role:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .role-when {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--text-faint);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .role-when .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--amber);
+    background: var(--amber-soft);
+    padding: 3px 9px;
+    border-radius: 4px;
+    width: fit-content;
+    font-size: 11px;
+  }
+  .role-when .badge .pulse {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--amber);
+    animation: blink 1.4s ease-in-out infinite;
+  }
+
+  .role-title { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .role-co { font-size: 14px; color: var(--accent); margin-bottom: 4px; }
+  .role-loc { font-size: 13px; color: var(--text-faint); margin-bottom: 16px; }
+  .role ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .role li {
+    font-size: 14.5px;
+    color: var(--text-dim);
+    padding-left: 18px;
+    position: relative;
+  }
+  .role li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--text-faint);
+    font-size: 13px;
+  }
+
+  @media (max-width: 720px) {
+    .role { grid-template-columns: 1fr; gap: 14px; }
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .edu-block h3 {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .edu-item { margin-bottom: 22px; }
+  .edu-item:last-child { margin-bottom: 0; }
+  .edu-name { font-size: 15.5px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .edu-school { font-size: 14px; color: var(--text-dim); margin-bottom: 3px; }
+  .edu-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .edu-meta .res {
+    color: var(--amber);
+    background: var(--amber-soft);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 720px) {
+    .edu-grid { grid-template-columns: 1fr; gap: 30px; }
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact {
+    text-align: left;
+    padding-bottom: 70px;
+  }
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::after {
+    content: '';
+    position: absolute;
+    top: -50%; right: -10%;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+    pointer-events: none;
+  }
+  .contact-card h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(30px, 4vw, 42px);
+    max-width: 520px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .contact-card h2 em { color: var(--accent); font-style: italic; }
+  .contact-card > p {
+    color: var(--text-dim);
+    max-width: 480px;
+    margin-bottom: 36px;
+    font-size: 15.5px;
+    position: relative;
+  }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    position: relative;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .contact-link .ic { font-size: 16px; }
+
+  @media (max-width: 720px) {
+    .contact-card { padding: 36px 26px; }
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="dot"></span>dilan.dev</div>
+    <ul class="nav-links">
+      <li><a href="#about"><span class="num">01</span>About</a></li>
+      <li><a href="#skills"><span class="num">02</span>Stack</a></li>
+      <li><a href="#experience"><span class="num">03</span>Experience</a></li>
+      <li><a href="#education"><span class="num">04</span>Education</a></li>
+      <li><a href="#contact"><span class="num">05</span>Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div>
+      <div class="eyebrow">ASSOCIATE SOFTWARE ENGINEER · COLOMBO, SRI LANKA</div>
+      <h1>Dilan Praboda</h1>
+      <p class="hero-lede">
+        I'm a developer working across the front and back end — <strong>HTML, CSS, JavaScript, Python, MySQL</strong> —
+        currently shipping real features at Medcube after starting there as an intern. I like making things
+        that work cleanly and learning whatever the next problem needs.
+      </p>
+      <div class="hero-actions">
+        <a href="#experience" class="btn btn-primary">See my experience →</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-bar">
+        <span></span><span></span><span></span>
+        <span class="label">whoami.sh</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="term-prompt">$</span><span class="term-val">who am I</span></div>
+        <div class="term-line"><span class="term-key">name</span><span class="term-val">Dilan Praboda</span></div>
+        <div class="term-line"><span class="term-key">role</span><span class="term-val">Associate Software Engineer</span></div>
+        <div class="term-line"><span class="term-key">company</span><span class="term-val">Medcube (Pvt) Ltd</span></div>
+        <div class="term-line"><span class="term-key">based_in</span><span class="term-val">Colombo, Sri Lanka</span></div>
+        <div class="term-line"><span class="term-key">studying</span><span class="term-val amber">B.IT @ Uni of Moratuwa</span></div>
+        <div class="term-line"><span class="term-key">stack</span><span class="term-val">[HTML, CSS, JS, Python, MySQL, WordPress]</span></div>
+        <div class="term-line"><span class="term-prompt"></span><span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <!-- <span class="section-tag">01 / about</span> -->
+      <h2>Who I am</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm an aspiring software developer with a strong interest in web development and programming,
+          based in Colombo, Sri Lanka. Through academic coursework and personal projects I've built hands-on
+          experience with <strong>HTML, CSS, JavaScript, Python, Java, and MySQL</strong> — and I enjoy the
+          process of turning a rough idea into something that actually works on screen.
+        </p>
+        <p>
+          I started at Medcube as an intern software engineer, where I worked on responsive websites and
+          practiced both frontend and backend development. That role has since grown into a full
+          <strong> Associate Software Engineer</strong> position, where I'm continuing to build, learn, and
+          take on more ownership.
+        </p>
+        <p>
+          I'm currently pursuing a <strong>Bachelor of Information Technology</strong> at the University of
+          Moratuwa, and I stay curious about new tools and technologies outside of work and study.
+        </p>
+      </div>
+      <div class="stat-rail">
+        <div class="stat">
+          <div class="stat-num">1+</div>
+          <div class="stat-label">Year in the industry</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Roles at Medcube</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Core technologies</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2028</div>
+          <div class="stat-label">B.IT expected</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+     <!-- <span class="section-tag">02 / stack</span> -->
+      <h2>What I work with</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <span class="icon">🧱</span>
+        <h3>Markup &amp; Styling</h3>
+        <p>Building responsive, well-structured interfaces from scratch.</p>
+        <div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </div>
+      <div class="skill-cell">
+        <span class="icon">⚡</span>
+        <h3>Scripting &amp; Logic</h3>
+        <p>Adding interactivity on the front end and logic on the back.</p>
+        <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">Python</span></div>
+      </div>
+      <div class="skill-cell">
+        <span class="icon">🗄️</span>
+        <h3>Data &amp; Storage</h3>
+        <p>Designing and querying relational databases for real applications.</p>
+        <div class="tag-row"><span class="tag">MySQL</span></div>
+      </div>
+      <div class="skill-cell">
+        <span class="icon">🌐</span>
+        <h3>CMS &amp; Web Platforms</h3>
+        <p>Building and customizing sites on top of WordPress.</p>
+        <div class="tag-row"><span class="tag">WordPress</span></div>
+      </div>
+      <div class="skill-cell">
+        <span class="icon">🧩</span>
+        <h3>Applied Programming</h3>
+        <p>Comfortable picking up core concepts across multiple languages.</p>
+        <div class="tag-row"><span class="tag">Java</span><span class="tag">Python</span></div>
+      </div>
+      <div class="skill-cell">
+        <span class="icon">🤝</span>
+        <h3>Team Practice</h3>
+        <p>Working alongside a team on shared codebases and project goals.</p>
+        <div class="tag-row"><span class="tag">Collaboration</span><span class="tag">Git</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head">
+     <!-- <span class="section-tag">03 / experience</span> -->
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="timeline">
+
+      <div class="role">
+        <div class="role-when">
+          <span class="badge"><span class="pulse"></span>CURRENT</span>
+          Jun 2026 — Present
+        </div>
+        <div>
+          <div class="role-title">Associate Software Engineer</div>
+          <div class="role-co">Medcube (Pvt) Ltd</div>
+          <div class="role-loc">MarinoMall Tower, Galle Rd, Colombo 03, Sri Lanka</div>
+          <ul>
+            <li>Continuing on from my internship with greater ownership over feature work and day-to-day development tasks.</li>
+            <li>Applying and growing my frontend and backend skills on live projects within the team.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-when">Apr 2025 — May 2026</div>
+        <div>
+          <div class="role-title">Intern Software Engineer</div>
+          <div class="role-co">Medcube (Pvt) Ltd</div>
+          <div class="role-loc">MarinoMall Tower, Galle Rd, Colombo 03, Sri Lanka</div>
+          <ul>
+            <li>Developed and maintained responsive websites using HTML, CSS, and JavaScript.</li>
+            <li>Worked on small projects to practice frontend and backend development.</li>
+            <li>Learned and applied basic programming concepts in Python and Java.</li>
+            <li>Collaborated with team members on academic and practice projects.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head">
+     <!-- <span class="section-tag">04 / education</span> -->
+      <h2>Academic background</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-block">
+        <h3>Degrees &amp; Schooling</h3>
+        <div class="edu-item">
+          <div class="edu-name">Bachelor of Information Technology</div>
+          <div class="edu-school">University of Moratuwa</div>
+          <div class="edu-meta"><span>Undergraduate</span></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-name">G.C.E. Advanced Level</div>
+          <div class="edu-school">Mahanama College, Colombo 03</div>
+          <div class="edu-meta"><span class="res">3 S Passes</span></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-name">G.C.E. Ordinary Level</div>
+          <div class="edu-school">Mahanama College, Colombo 03</div>
+          <div class="edu-meta"><span class="res">4 A · 3 B · 2 C</span></div>
+        </div>
+      </div>
+      <div class="edu-block">
+        <h3>Certifications</h3>
+        <div class="edu-item">
+          <div class="edu-name">Certificate in Software Engineering</div>
+          <div class="edu-school">Atari City Campus</div>
+          <div class="edu-meta"><span>Colombo 08, Maradana Rd</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="section-head">
+     <!-- <span class="section-tag">05 / contact</span> -->
+      <h2>Let's talk</h2>
+    </div>
+    <div class="contact-card">
+      <h2>Open to New Opportunities <em>and</em> Good Problems to Solve.</h2>
+      <p>Whether it's a role, a project, or just a question about something I've built — feel free to reach out. I usually reply fast.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:dilanpraboda817@gmail.com"><span class="ic">📧</span>dilanpraboda817@gmail.com</a>
+        <a class="contact-link" href="tel:+94761562267"><span class="ic">📞</span>076 156 2267</a>
+        <a class="contact-link" href="https://www.linkedin.com/in/dilan-praboda-4496413a7" target="_blank" rel="noopener"><span class="ic">🔗</span>LinkedIn</a>
+        <a class="contact-link" href="https://github.com/DilanPraboda12" target="_blank" rel="noopener"><span class="ic">💻</span>GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Dilan Praboda · Colombo, Sri Lanka</span>
+    <!-- <span>Built with HTML &amp; CSS</span> --> 
+  </footer>
+
+</div>
+
+</body>
+</html>
